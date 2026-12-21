@@ -435,7 +435,9 @@ npm.cmd run build:integ
 npm.cmd run build
 ```
 
-Les commandes `build:integ` et `build` écrivent toutes deux dans `dist/` : la dernière remplace la précédente. `npm.cmd test` n'active pas à lui seul le test API réel.
+Les commandes `build:integ` et `build` écrivent toutes deux dans `dist/` : la dernière remplace la précédente. Pour prévisualiser le build de production, lancer `npm.cmd run preview` puis ouvrir <http://localhost:1311> ; le serveur échoue si ce port est déjà utilisé. `npm.cmd test` n'active pas à lui seul le test API réel.
+
+Le build de production est un site statique : le port du site effectivement déployé est configuré par son hébergeur et n'est pas fixé par cette prévisualisation Vite.
 
 Pour tester les repères, répartitions et le motif d'absence contre le Directus local configuré (Node.js 20.12+), avec création puis suppression d'un utilisateur privé et d'un enfant temporaires :
 
