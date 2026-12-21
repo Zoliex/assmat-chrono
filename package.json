@@ -1,0 +1,1 @@
+{"name":"assmat-chrono","version":"0.1.0","private":true,"type":"module","scripts":{"dev":"vite --mode dev --host 0.0.0.0","dev:integ":"vite --mode integ --host 0.0.0.0","build":"vite build","build:integ":"vite build --mode integ","preview":"vite preview","test":"node --test"},"dependencies":{"vite":"^6.0.0"},"devDependencies":{}}

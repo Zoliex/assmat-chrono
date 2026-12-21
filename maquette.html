@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maquette — Assmat Chrono</title>
+  <style>
+    :root {
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: #1d2a3b;
+      background: #f1f5f3;
+      font-synthesis: none;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    [hidden] { display: none !important; }
+    button, input, textarea { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible { outline: 3px solid #78ad96; outline-offset: 3px; }
+    button:disabled { cursor: not-allowed; }
+    .icon { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+    .demo { padding: 8px 16px; background: #e3f0e9; color: #345c4b; font-size: .75rem; line-height: 1.4; text-align: center; }
+    .topbar { background: #fff; border-bottom: 1px solid #e3eae6; }
+    .topbar-inner { max-width: 1000px; margin: auto; display: flex; align-items: center; gap: 12px; padding: 15px 20px; }
+    .logo { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 13px; background: #52856f; color: white; }
+    .logo .icon { width: 25px; height: 25px; }
+    .brand { margin: 0; font-size: 1.12rem; font-weight: 750; letter-spacing: -.025em; }
+    .brand-subtitle { margin: 2px 0 0; color: #5e776b; font-size: .78rem; }
+    .dot { display: inline-block; width: 8px; height: 8px; margin-right: 5px; border-radius: 50%; background: #48c49d; }
+    main { max-width: 1000px; margin: auto; padding: 24px 16px 112px; }
+    .view { display: grid; gap: 20px; }
+    .card { min-width: 0; padding: 20px; border: 1px solid #dfe8e3; border-radius: 18px; background: #fff; box-shadow: 0 5px 16px #284f380b; }
+    h1, h2, p { margin-top: 0; }
+    h1 { margin-bottom: 5px; font-size: 1.2rem; letter-spacing: -.025em; }
+    h2 { margin-bottom: 0; font-size: 1.1rem; letter-spacing: -.02em; }
+    .muted { color: #758596; font-size: .85rem; line-height: 1.45; }
+    .view-heading { padding: 2px 3px 0; }
+    .view-heading p { margin-bottom: 0; }
+    .date-row { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; gap: 8px; align-items: center; text-align: center; }
+    .date-title { margin: 0; font-size: 1.08rem; line-height: 1.4; font-weight: 750; }
+    .date-subtitle { margin: 4px 0 0; color: #527262; font-size: .84rem; }
+    .arrow { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 13px; color: #365f4d; background: #eef4f1; }
+    .arrow.next { background: #d4e6dc; }
+    .primary, .secondary { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 48px; border: 0; border-radius: 12px; font-weight: 700; }
+    .primary { color: #fff; background: #406b57; }
+    .secondary { color: #395c4b; background: #eff4f1; }
+    .date-card .primary { margin-top: 18px; }
+    .child-card { border-color: #c4d8cc; }
+    .child-heading { display: flex; align-items: center; gap: 12px; }
+    .avatar { display: grid; place-items: center; flex: none; width: 50px; height: 50px; border: 1px solid #cee0d5; border-radius: 15px; background: #e0ede5; color: #3a6350; font-size: 1.25rem; font-weight: 750; }
+    .avatar.peach { border-color: #f0dfd6; background: #f9eae1; color: #9c684e; }
+    .child-info { flex: 1; min-width: 0; }
+    .child-info .muted { margin: 4px 0 0; }
+    .title-line { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .badge { padding: 4px 9px; border: 1px solid #b5e5d1; border-radius: 99px; background: #eafaf3; color: #218267; font-size: .72rem; font-weight: 700; white-space: nowrap; }
+    .divider { height: 1px; margin: 20px 0; background: #edf1ef; }
+    .field-label { display: block; margin-bottom: 8px; color: #8b9aaa; font-size: .75rem; font-weight: 750; letter-spacing: .07em; text-transform: uppercase; }
+    .times { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .time-card { min-width: 0; padding: 13px; border: 1px solid #e1e9e4; border-radius: 16px; background: #f5f8f6; }
+    .time-label { display: block; min-height: 38px; color: #385346; font-size: .83rem; font-weight: 700; line-height: 1.25; }
+    .time-value { display: flex; align-items: center; justify-content: space-between; gap: 4px; min-height: 50px; padding: 10px 12px; border: 1px solid #d2e1d8; border-radius: 12px; background: #fff; font-size: 1.17rem; font-weight: 750; }
+    .time-value .icon { width: 19px; height: 19px; color: #54806c; }
+    .duration { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 16px; padding: 14px; border: 1px solid #e8edef; border-radius: 13px; background: #f7f8fa; color: #51665a; font-size: .88rem; }
+    .duration strong { color: #254c39; font-size: 1rem; white-space: nowrap; }
+    .note-field { display: block; width: 100%; min-height: 48px; margin: 16px 0; padding: 13px; border: 1px solid #e3e8ec; border-radius: 12px; background: #f8f9fa; color: #718078; resize: none; }
+    .hint { margin: 12px 0 0; color: #87958f; font-size: .76rem; line-height: 1.45; }
+    .filter { display: flex; align-items: center; gap: 10px; min-height: 48px; margin-bottom: 12px; padding: 12px; border: 1px solid #dce7e0; border-radius: 12px; background: #f6f8f7; font-weight: 650; }
+    .filter .icon { color: #4a7560; }
+    .filter:last-child { margin-bottom: 0; }
+    .filter-actions { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 16px; }
+    .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .stat { min-width: 0; padding: 14px; border: 1px solid #e4e9ec; border-radius: 15px; background: #f8f9fb; }
+    .stat:nth-child(2) { border-color: #d6e5dc; background: #f2f7f4; }
+    .stat .field-label { min-height: 30px; margin: 0 0 12px; font-size: .7rem; }
+    .stat strong { display: block; color: #314a3e; font-size: 1.35rem; }
+    .stat small { display: block; margin-top: 5px; color: #78878e; font-size: .76rem; line-height: 1.4; }
+    .history-row, .child-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 15px 0; border-top: 1px solid #edf1ef; }
+    .history-row:first-of-type, .child-row:first-of-type { border-top: 0; }
+    .history-row strong, .child-row strong { display: block; font-size: .9rem; }
+    .history-row span { display: block; margin-top: 4px; color: #819087; font-size: .8rem; }
+    .hours { color: #376c50; font-size: .88rem; font-weight: 750; white-space: nowrap; }
+    .child-row { justify-content: flex-start; }
+    .child-row .badge { margin-left: auto; }
+    .bottom-nav { position: fixed; z-index: 2; right: 0; bottom: 0; left: 0; padding: 8px 12px max(8px, env(safe-area-inset-bottom)); border-top: 1px solid #e7ece9; background: #fff; }
+    .nav-inner { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; max-width: 600px; margin: auto; }
+    .nav-button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 58px; padding: 6px; border: 0; border-radius: 12px; background: transparent; color: #8c9aaa; font-size: .72rem; font-weight: 700; }
+    .nav-button .icon { width: 24px; height: 24px; }
+    .nav-button[aria-pressed="true"] { background: #f0f5f2; color: #365f4b; }
+    @media (min-width: 680px) {
+      main { padding: 32px 24px 120px; }
+      .view { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 22px; }
+      .view-heading { grid-column: 1 / -1; }
+      .card { padding: 24px; }
+      .filter-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></symbol>
+    <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M7 3v4M17 3v4M3 10h18"></path></symbol>
+    <symbol id="check-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M7 3v4M17 3v4M3 10h18M8 15l2.5 2.5L16 13"></path></symbol>
+    <symbol id="history" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M8 7h8M8 11h2M14 11h2M8 15h2M14 15h2"></path></symbol>
+    <symbol id="child" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M9 10h.01M15 10h.01M9 15c1.7 1.5 4.3 1.5 6 0M12 3c-1.5 1-1.5 2.5 0 3"></path></symbol>
+    <symbol id="left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"></path></symbol>
+    <symbol id="right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"></path></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 17v3h16v-3"></path></symbol>
+    <symbol id="save" viewBox="0 0 24 24"><path d="M5 3h12l3 3v15H4V3h1zm3 0v6h8V3M8 21v-8h8v8"></path></symbol>
+  </svg>
+
+  <div class="demo"><strong>Maquette visuelle</strong> · Données fictives, aucune connexion ni sauvegarde.</div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="logo"><svg class="icon" aria-hidden="true"><use href="#clock"></use></svg></div>
+      <div><p class="brand">Assmat Chrono</p><p class="brand-subtitle"><span class="dot"></span>Votre espace de suivi</p></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="view" id="pointage" aria-labelledby="pointage-title">
+      <div class="view-heading"><h1 id="pointage-title">Pointage</h1><p class="muted">Les horaires de la journée, en toute simplicité.</p></div>
+      <div class="card date-card">
+        <div class="date-row">
+          <button class="arrow" type="button" disabled aria-label="Jour précédent (non disponible dans la maquette)"><svg class="icon" aria-hidden="true"><use href="#left"></use></svg></button>
+          <div><p class="date-title">Jeudi<br>19 mars 2026</p><p class="date-subtitle">19/03/2026 · Exemple</p></div>
+          <button class="arrow next" type="button" disabled aria-label="Jour suivant (non disponible dans la maquette)"><svg class="icon" aria-hidden="true"><use href="#right"></use></svg></button>
+        </div>
+        <button class="primary" type="button" disabled><svg class="icon" aria-hidden="true"><use href="#calendar"></use></svg>Revenir à aujourd’hui</button>
+      </div>
+      <div class="card child-card">
+        <div class="child-heading">
+          <div class="avatar" aria-hidden="true">L</div>
+          <div class="child-info">
+            <div class="title-line"><h2>Léa</h2><span class="badge">✓ Exemple</span></div>
+            <p class="muted">Horaires de présence du jour</p>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <span class="field-label">Horaires réels</span>
+        <div class="times">
+          <div class="time-card"><span class="time-label">Arrivée<br>réelle</span><div class="time-value">08:30 <svg class="icon" aria-hidden="true"><use href="#clock"></use></svg></div></div>
+          <div class="time-card"><span class="time-label">Départ<br>réel</span><div class="time-value">17:15 <svg class="icon" aria-hidden="true"><use href="#clock"></use></svg></div></div>
+        </div>
+        <div class="duration"><span>Durée de présence</span><strong>8 h 45</strong></div>
+        <label for="comment" class="field-label" style="margin-top:16px">Commentaire facultatif</label>
+        <textarea id="comment" class="note-field" rows="2" placeholder="Ajouter une note pour cette journée" disabled></textarea>
+        <button class="primary" type="button" disabled><svg class="icon" aria-hidden="true"><use href="#save"></use></svg>Enregistrer la journée</button>
+        <p class="hint">Exemple visuel : la saisie et l’enregistrement ne sont pas actifs dans cette maquette.</p>
+      </div>
+    </section>
+
+    <section class="view" id="historique" aria-labelledby="historique-title" hidden>
+      <div class="view-heading"><h1 id="historique-title">Historique mensuel</h1><p class="muted">Retrouvez les journées d’un enfant.</p></div>
+      <div class="card">
+        <div class="filter"><svg class="icon" aria-hidden="true"><use href="#calendar"></use></svg>Mars 2026</div>
+        <div class="filter"><svg class="icon" aria-hidden="true"><use href="#child"></use></svg>Léa</div>
+        <div class="filter-actions"><button class="secondary" type="button" disabled><svg class="icon" aria-hidden="true"><use href="#download"></use></svg>Exporter en CSV</button></div>
+        <p class="hint">Filtres et export présentés à titre d’exemple.</p>
+      </div>
+      <div class="card child-card">
+        <div class="child-heading">
+          <div class="avatar" aria-hidden="true">L</div>
+          <div class="child-info"><h2>Léa</h2><p class="muted">Présences en mars 2026</p></div>
+        </div>
+        <div class="divider"></div>
+        <div class="stats">
+          <div class="stat"><span class="field-label">Jours saisis</span><strong>3 jours</strong><small>Ce mois-ci</small></div>
+          <div class="stat"><span class="field-label">Présence réelle</span><strong>24 h 45</strong><small>Durée totale du mois</small></div>
+        </div>
+        <div class="divider"></div>
+        <div class="history-row"><div><strong>Jeudi 19 mars</strong><span>08:30 → 17:15</span></div><div class="hours">8 h 45</div></div>
+        <div class="history-row"><div><strong>Mercredi 18 mars</strong><span>08:30 → 17:00</span></div><div class="hours">8 h 30</div></div>
+        <div class="history-row"><div><strong>Mardi 17 mars</strong><span>09:00 → 16:30</span></div><div class="hours">7 h 30</div></div>
+      </div>
+    </section>
+
+    <section class="view" id="enfants" aria-labelledby="enfants-title" hidden>
+      <div class="view-heading"><h1 id="enfants-title">Enfants</h1><p class="muted">Les enfants que vous accueillez.</p></div>
+      <div class="card">
+        <div class="child-row"><div class="avatar" aria-hidden="true">L</div><div class="child-info"><strong>Léa</strong><p class="muted">Enfant actif</p></div><span class="badge">Actif</span></div>
+        <div class="child-row"><div class="avatar peach" aria-hidden="true">M</div><div class="child-info"><strong>Maël</strong><p class="muted">Enfant actif</p></div><span class="badge">Actif</span></div>
+        <button class="primary" type="button" disabled>Ajouter un enfant</button>
+        <p class="hint">Les enfants affichés sont fictifs ; cette liste ne peut pas être modifiée.</p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Navigation de la maquette">
+    <div class="nav-inner">
+      <button class="nav-button" type="button" data-view="pointage" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#check-calendar"></use></svg>Pointage</button>
+      <button class="nav-button" type="button" data-view="historique" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#history"></use></svg>Historique</button>
+      <button class="nav-button" type="button" data-view="enfants" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#child"></use></svg>Enfants</button>
+    </div>
+  </nav>
+  <script>
+    const navigation = document.querySelectorAll('[data-view]');
+    navigation.forEach(button => {
+      button.addEventListener('click', () => {
+        navigation.forEach(item => {
+          const selected = item === button;
+          item.setAttribute('aria-pressed', String(selected));
+          document.getElementById(item.dataset.view).hidden = !selected;
+        });
+        window.scrollTo(0, 0);
+      });
+    });
+  </script>
+</body>
+</html>
