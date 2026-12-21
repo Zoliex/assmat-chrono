@@ -435,9 +435,9 @@ npm.cmd run build:integ
 npm.cmd run build
 ```
 
-Les commandes `build:integ` et `build` écrivent toutes deux dans `dist/` : la dernière remplace la précédente. Pour démarrer le build de production, lancer `npm.cmd run build` puis `npm.cmd start` ; le serveur écoute sur le port **1311**. Pour le prévisualiser localement, lancer `npm.cmd run preview` puis ouvrir <http://localhost:1311>. Les deux commandes échouent si ce port est déjà utilisé. `npm.cmd test` n'active pas à lui seul le test API réel.
+Les commandes `build:integ` et `build` écrivent toutes deux dans `dist/` : la dernière remplace la précédente. Pour démarrer le serveur de développement Vite sur le port **1311** (`0.0.0.0:1311`, par exemple sur Raspberry Pi), lancer `pnpm start` (ou `npm run start`). Pour prévisualiser localement le build de production dans `dist/`, lancer `npm.cmd run build` puis `npm.cmd run preview` et ouvrir <http://localhost:1311>. Les deux commandes échouent si ce port est déjà utilisé. `npm.cmd test` n'active pas à lui seul le test API réel.
 
-Le script `start` sert le build statique produit dans `dist/` et écoute sur `0.0.0.0:1311`, pour être joignable depuis l'environnement de déploiement.
+Le script `start` démarre le serveur de développement Vite sur `0.0.0.0:1311` en utilisant `VITE_DIRECTUS_URL` depuis `.env`.
 
 Pour tester les repères, répartitions et le motif d'absence contre le Directus local configuré (Node.js 20.12+), avec création puis suppression d'un utilisateur privé et d'un enfant temporaires :
 

@@ -8,7 +8,7 @@
     "dev:integ": "vite --mode integ --host 0.0.0.0",
     "build": "vite build",
     "build:integ": "vite build --mode integ",
-    "start": "vite preview --host 0.0.0.0 --port 1311 --strictPort",
+    "start": "vite --host 0.0.0.0 --port 1311 --strictPort",
     "preview": "vite preview --port 1311 --strictPort",
     "test": "node --test"
   },
