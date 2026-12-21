@@ -4,11 +4,13 @@ import { allocationShapeError } from './extra-hours.js';
 function publicUrl(value, mode) {
   let url;
   try {
-    url = new URL(value);
+    url = typeof value === 'string' && value.startsWith('/') && !value.startsWith('//') && typeof window !== 'undefined'
+      ? new URL(value, window.location.origin)
+      : new URL(value);
   } catch {
     throw new Error('Configurez une URL Directus valide dans VITE_DIRECTUS_URL.');
   }
-  const localHttp = mode === 'integ' && url.protocol === 'http:' && ['localhost', '127.0.0.1'].includes(url.hostname);
+  const localHttp = (mode === 'integ' || mode === 'development') && url.protocol === 'http:' && ['localhost', '127.0.0.1'].includes(url.hostname);
   if ((!localHttp && url.protocol !== 'https:') || url.username || url.password || url.search || url.hash) {
     throw new Error('Utilisez une URL Directus HTTPS sans identifiants ; HTTP est réservé à localhost en intégration.');
   }
@@ -120,7 +122,10 @@ export function createDirectusClient(url, mode, fetcher = fetch) {
   async function request(path, method = 'GET', body) {
     const send = () => raw(path, {
       method,
-      headers: { Authorization: `Bearer ${accessToken}`, ...(body === undefined ? {} : { 'Content-Type': 'application/json' }) },
+      headers: {
+        ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
+        ...(body === undefined ? {} : { 'Content-Type': 'application/json' }),
+      },
       ...(body === undefined ? {} : { body: JSON.stringify(body) }),
     });
     const sentToken = accessToken;

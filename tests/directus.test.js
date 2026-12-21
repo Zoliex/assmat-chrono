@@ -200,3 +200,16 @@ test('partage le renouvellement entre deux lectures simultanées', async () => {
   assert.deepEqual(await client.load(), { children: [], entries: [] });
   assert.equal(refreshes, 1);
 });
+
+test('n’envoie pas d’en-tête Authorization vide en mode proxy sans login', async () => {
+  const headers = [];
+  const client = createDirectusClient('https://example.com/directus', 'production', async (_url, options) => {
+    headers.push(options.headers);
+    return response([]);
+  });
+  await client.load();
+  assert.equal(headers.length, 4);
+  for (const item of headers) {
+    assert.equal('Authorization' in item, false);
+  }
+});

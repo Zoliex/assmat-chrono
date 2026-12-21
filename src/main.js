@@ -6,6 +6,7 @@ import { attendanceCsv } from './attendance-csv.js';
 const KEY = 'assmat-chrono-v1';
 const app = document.querySelector('#app');
 const remote = import.meta.env.MODE !== 'dev';
+const proxyAuth = remote && import.meta.env.VITE_DIRECTUS_PROXY_AUTH === 'true';
 let directus;
 let configurationError = '';
 if (remote) {
@@ -340,8 +341,8 @@ function render() {
       <div><p class="brand">Assmat Chrono</p><p class="brand-subtitle"><span class="dot"></span>Votre espace de suivi</p></div>
     </div></header>
     <main>
-      <p class="storage-notice">${remote ? 'Données enregistrées sur Directus avec votre compte privé.' : 'Données enregistrées uniquement sur cet appareil, dans ce navigateur.'}</p>
-      ${remote ? '<button class="secondary" type="button" id="logout">Se déconnecter</button>' : ''}
+      <p class="storage-notice">${remote ? (proxyAuth ? 'Données enregistrées sur Directus via le proxy serveur.' : 'Données enregistrées sur Directus avec votre compte privé.') : 'Données enregistrées uniquement sur cet appareil, dans ce navigateur.'}</p>
+      ${remote && !proxyAuth ? '<button class="secondary" type="button" id="logout">Se déconnecter</button>' : ''}
       ${storageError ? `<p class="alert" role="alert">${escape(storageError)}</p>` : ''}
       ${message ? `<p class="${messageError ? 'alert' : 'success'}" role="${messageError ? 'alert' : 'status'}">${escape(message)}</p>` : ''}
       ${view === 'pointage' ? `
@@ -1006,5 +1007,22 @@ function render() {
   });
 }
 
-if (remote) renderLogin(configurationError);
-else render();
+if (remote && proxyAuth && !configurationError) {
+  app.innerHTML = '<header class="topbar"><div class="topbar-inner"><div><p class="brand">Assmat Chrono</p><p class="brand-subtitle">Connexion au serveur…</p></div></div></header><main><div class="card"><p>Chargement des données…</p></div></main>';
+  directus.load()
+    .then(loaded => {
+      state = loaded;
+      selectedChild = state.children[0]?.id || '';
+      view = state.children.length ? 'pointage' : 'enfants';
+      render();
+    })
+    .catch(error => {
+      console.error('Chargement Directus impossible.', error);
+      configurationError = error.message;
+      renderLogin(configurationError);
+    });
+} else if (remote) {
+  renderLogin(configurationError);
+} else {
+  render();
+}
